@@ -1,6 +1,13 @@
-/* ===== GA4 measurement for cwpackingbox.com ===== */
+/* ===== Cookie preferences and GA4 ===== */
 ;(function(){
   var measurementId='G-6QG5RYS7SK';
+  var choiceKey='cw_analytics_consent_v1';
+  var disableKey='ga-disable-'+measurementId;
+  var choice;
+  try{choice=localStorage.getItem(choiceKey)}catch(e){}
+
+  function enableAnalytics(){
+  window[disableKey]=false;
   if(window.__crownwinGa4Initialized)return;
   window.__crownwinGa4Initialized=true;
   window.dataLayer=window.dataLayer||[];
@@ -11,12 +18,77 @@
   script.async=true;
   script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(measurementId);
   document.head.appendChild(script);
+  }
+
+  function disableAnalytics(){
+    window[disableKey]=true;
+    for(const name of ['_ga','_ga_'+measurementId.slice(2)]){
+      document.cookie=name+'=; Max-Age=0; Path=/';
+      document.cookie=name+'=; Max-Age=0; Path=/; Domain=cwpackingbox.com';
+    }
+  }
+
+  if(choice==='accepted')enableAnalytics();
+  else disableAnalytics();
+
+  const panel=document.createElement('section');
+  panel.className='cw-cookie-banner';
+  panel.setAttribute('aria-labelledby','cw-cookie-title');
+  panel.hidden=choice==='accepted'||choice==='rejected';
+  panel.innerHTML=`<h2 id="cw-cookie-title" tabindex="-1">Cookie preferences</h2>
+    <p>We save your cookie choice. With your permission, Google Analytics cookies help us measure website visits and how visitors use our quote pages. You can reject analytics cookies and still browse and request a quote. <a href="/privacy.html#cookies">Privacy Policy</a></p>
+    <div class="cw-cookie-actions"><button type="button" data-choice="rejected">Reject optional cookies</button><button type="button" data-choice="accepted">Accept analytics cookies</button></div>`;
+  const styles=document.createElement('style');
+  styles.textContent=`
+    .cw-cookie-banner[hidden]{display:none}
+    .cw-cookie-banner{position:fixed;z-index:1100;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom, 0px));box-sizing:border-box;width:min(29rem, calc(100% - 2rem));max-height:75vh;overflow:auto;padding:1rem 1.125rem;background:#fff;color:#222;border:1px solid #d4d1ca;border-radius:12px;box-shadow:0 6px 24px #0003;font:400 .9375rem/1.45 system-ui,sans-serif}
+    .cw-cookie-banner h2{font:700 1.125rem/1.3 system-ui,sans-serif;color:inherit;margin:0 0 .4rem}
+    .cw-cookie-banner p{margin:0 0 .75rem;color:inherit}
+    .cw-cookie-banner a{color:#714b13;text-decoration:underline}
+    .cw-cookie-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+    .cw-cookie-actions button{flex:1 1 auto;min-height:44px;border:1px solid #706b61;border-radius:6px;padding:.4rem .65rem;background:#fff;color:#222;font:600 .875rem/1.3 system-ui,sans-serif;cursor:pointer}
+    .cw-cookie-actions button:hover{background:#f1ede5}
+    .cw-cookie-banner :focus-visible,.cw-cookie-settings:focus-visible{outline:2px solid #946200;outline-offset:2px}
+    .cw-cookie-settings{margin:.5rem 0 0;padding:.25rem 0;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+    .cw-cookie-settings-row{padding:.75rem 6%;background:#060608;color:#e8e4db;font:400 .875rem/1.4 system-ui,sans-serif}
+  `;
+  document.head.appendChild(styles);
+  document.body.appendChild(panel);
+
+  const settings=document.createElement('button');
+  settings.type='button';
+  settings.className='cw-cookie-settings';
+  settings.textContent='Cookie Settings';
+  const settingsRow=document.createElement('div');
+  settingsRow.className='cw-cookie-settings-row';
+  settingsRow.appendChild(settings);
+  (document.querySelector('footer')||document.body).appendChild(settingsRow);
+  settings.addEventListener('click',function(){
+    panel.hidden=false;
+    panel.querySelector('h2').focus({preventScroll:true});
+  });
+  for(const button of panel.querySelectorAll('button')){
+    button.addEventListener('click',function(){
+      choice=button.dataset.choice;
+      try{localStorage.setItem(choiceKey,choice)}catch(e){}
+      if(choice==='accepted')enableAnalytics();
+      else disableAnalytics();
+      panel.hidden=true;
+      settings.focus({preventScroll:true});
+    });
+  }
+  window.addEventListener('storage',function(event){
+    if(event.key!==choiceKey&&event.key!==null)return;
+    if(event.newValue==='accepted')enableAnalytics();
+    else disableAnalytics();
+    panel.hidden=event.newValue==='accepted'||event.newValue==='rejected';
+  });
 })();
 if(location.pathname.endsWith('/thank-you.html')){
  const submittedForm=new URLSearchParams(location.search).get('form_id');
  try{
   if((submittedForm==='homepage_quote'||submittedForm==='quote_page')&&sessionStorage.getItem('cw_pending_quote')===submittedForm){
-   window.gtag('event','generate_lead',{form_id:submittedForm,method:'formsubmit'});
+   window.gtag&&window.gtag('event','generate_lead',{form_id:submittedForm,method:'formsubmit'});
    sessionStorage.removeItem('cw_pending_quote');
   }
  }catch(e){}
