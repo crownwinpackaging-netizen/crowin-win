@@ -1,0 +1,142 @@
+.source-home > nav {
+  position: sticky;
+}
+
+.home-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: #142a26;
+}
+
+.home-banner > #hero,
+.home-banner > .home-banner-event {
+  grid-area: 1 / 1;
+}
+
+.source-home .home-banner > #hero {
+  padding-block: 46px;
+  min-height: 0 !important;
+}
+
+.home-banner > [inert] {
+  visibility: hidden;
+}
+
+.home-banner > .home-banner-event {
+  display: grid;
+  align-content: center;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  color: #fff8e9;
+}
+
+.home-banner-event-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-banner-event-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+.home-banner-event img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-banner-event-details {
+  display: none;
+}
+
+.home-banner-controls {
+  position: absolute;
+  z-index: 3;
+  inset-inline: clamp(4px, 1.3vw, 24px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.home-banner [hidden] {
+  display: none;
+}
+
+.home-banner-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff8e9;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.home-banner-controls button::before,
+.home-banner-controls button::after {
+  content: "";
+  grid-area: 1 / 1;
+}
+
+.home-banner-controls button::before {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(15, 29, 26, 0.7);
+}
+
+.home-banner-controls button:hover::before {
+  background: #142a26;
+}
+
+.home-banner-controls button::after {
+  width: 10px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: translateX(-2px) rotate(45deg);
+}
+
+.home-banner-controls button:first-child::after {
+  transform: translateX(2px) rotate(-135deg);
+}
+
+.home-banner-controls button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .home-banner > #hero {
+    padding-inline: max(6%, 36px);
+  }
+
+  .home-banner-controls button::before {
+    width: 30px;
+    height: 30px;
+  }
+
+  .home-banner-event-details {
+    display: grid;
+    gap: 8px;
+    padding: 18px 16px;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .home-banner-event-details strong {
+    color: #f0d398;
+    font-size: 1.25rem;
+  }
+}
