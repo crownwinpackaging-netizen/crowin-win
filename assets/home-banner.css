@@ -55,9 +55,9 @@
   height: auto;
 }
 
-@media (min-width: 769px) {
+@media (min-width: 769px), (orientation: landscape) {
   .home-banner {
-    height: calc(100svh - 72px);
+    height: calc(100svh - var(--home-banner-nav-height, 72px));
     grid-template-rows: minmax(0, 1fr);
   }
 
@@ -160,21 +160,83 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 768px) {
-  .source-home .home-banner > #hero {
-    position: absolute;
-    inset: 0;
-    padding-block: 20px;
-    overflow: auto;
+@media (769px <= width <= 900px) {
+  .source-home > nav .logo img {
+    max-width: 160px;
+    height: auto;
   }
 
-  .source-home .home-banner > #hero .hero-content {
-    padding-inline: 32px !important;
+  .source-home > nav .nav-links {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-banner {
+    --home-banner-nav-height: 65px;
   }
 
   .home-banner-controls button::before {
     width: 30px;
     height: 30px;
   }
+}
 
+@media (max-width: 768px) and (orientation: portrait) {
+  .home-banner-event img {
+    height: min(125vw, calc(100svh - var(--home-banner-nav-height)));
+    object-fit: contain;
+  }
+
+  .source-home .home-banner > #hero {
+    position: absolute;
+    inset: 0;
+    padding-block: 12px;
+    overflow: auto;
+  }
+
+  .source-home .home-banner > #hero .hero-content {
+    padding-inline: clamp(26px, 8vw, 32px) !important;
+  }
+
+  .source-home .home-banner > #hero .badge,
+  .source-home .home-banner > #hero .hero-pills {
+    display: none;
+  }
+
+  .source-home .home-banner > #hero h1 {
+    font-size: clamp(1.35rem, 5.2vw, 2rem) !important;
+    margin-bottom: 12px !important;
+  }
+
+  .source-home .home-banner > #hero .hero-sub {
+    font-size: 0.9rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: 12px !important;
+  }
+
+  .source-home .home-banner > #hero .hero-btns {
+    gap: 8px;
+    margin-top: 0;
+  }
+
+  .source-home .home-banner > #hero .hero-btns a {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 359px) and (orientation: portrait) {
+  .source-home .home-banner > #hero {
+    padding-block: 6px;
+  }
+
+  .source-home .home-banner > #hero h1 {
+    font-size: 1.25rem !important;
+  }
+
+  .source-home .home-banner > #hero h1 br {
+    display: none;
+  }
 }
