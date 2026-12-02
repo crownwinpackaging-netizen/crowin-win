@@ -50,6 +50,18 @@
   height: auto;
 }
 
+@media (min-width: 769px) {
+  .home-banner > .home-banner-event {
+    align-content: start;
+  }
+
+  .home-banner-event-link {
+    /* Scale the complete 1920 × 912 poster to the available viewport height. */
+    width: min(100%, 1347px, calc(72svh * 2.105263));
+    margin-inline: auto;
+  }
+}
+
 .home-banner-event-details {
   display: none;
 }
