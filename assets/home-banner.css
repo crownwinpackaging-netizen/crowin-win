@@ -51,14 +51,44 @@
 }
 
 @media (min-width: 769px) {
+  .home-banner {
+    height: calc(100svh - 72px);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .source-home .home-banner > #hero {
+    overflow: auto;
+  }
+
   .home-banner > .home-banner-event {
-    align-content: start;
+    position: relative;
+    container-type: size;
+    overflow: hidden;
+  }
+
+  .home-banner-event::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    background: linear-gradient(#142a2666, #142a2699),
+      url("paris-packaging-week-2027.webp") center / cover no-repeat;
+    filter: blur(14px);
   }
 
   .home-banner-event-link {
-    /* Scale the complete 1920 × 912 poster to the available viewport height. */
-    width: min(100%, 1347px, calc(72svh * 2.105263));
-    margin-inline: auto;
+    position: absolute;
+    inset: 0;
+  }
+
+  .home-banner-event img {
+    height: 100%;
+    object-fit: contain;
+  }
+
+  @container (min-aspect-ratio: 2/1) and (max-aspect-ratio: 23/10) {
+    .home-banner-event img {
+      object-fit: cover;
+    }
   }
 }
 
