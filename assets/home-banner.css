@@ -57,7 +57,8 @@
 
 @media (min-width: 769px), (orientation: landscape) {
   .home-banner {
-    height: calc(100svh - var(--home-banner-nav-height, 72px));
+    --home-banner-available-height: calc(100svh - var(--home-banner-nav-height, 72px));
+    height: clamp(43.7vw, var(--home-banner-available-height), 47.5vw);
     grid-template-rows: minmax(0, 1fr);
   }
 
@@ -67,17 +68,7 @@
 
   .home-banner > .home-banner-event {
     position: relative;
-    container-type: size;
     overflow: hidden;
-  }
-
-  .home-banner-event::before {
-    content: "";
-    position: absolute;
-    inset: -20px;
-    background: linear-gradient(#142a2666, #142a2699),
-      url("paris-packaging-week-2027.webp") center / cover no-repeat;
-    filter: blur(14px);
   }
 
   .home-banner-event-link {
@@ -87,13 +78,11 @@
 
   .home-banner-event img {
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
   }
 
-  @container (min-aspect-ratio: 2/1) and (max-aspect-ratio: 23/10) {
-    .home-banner-event img {
-      object-fit: cover;
-    }
+  .home-banner-controls {
+    top: min(50%, var(--home-banner-available-height) / 2);
   }
 }
 
