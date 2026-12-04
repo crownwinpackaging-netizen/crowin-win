@@ -1,0 +1,35 @@
+.home-packaging-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .65rem max(4%, 1rem);
+  color: #fff8e9;
+  background: #142a26;
+}
+
+.home-packaging-intro h1 {
+  margin: 0;
+  color: inherit;
+  font: 650 clamp(.96rem, 2vw, 1.4rem)/1.22 system-ui, sans-serif;
+}
+
+.home-packaging-intro a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 44px;
+  padding: .35rem .75rem;
+  border: 1px solid #fff8e9;
+  border-radius: 6px;
+  color: inherit;
+  font: 650 .85rem/1.1 system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.home-packaging-intro a:hover,
+.home-packaging-intro a:focus-visible {
+  color: #142a26;
+  background: #fff8e9;
+}

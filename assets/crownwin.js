@@ -36,7 +36,7 @@
   panel.setAttribute('aria-labelledby','cw-cookie-title');
   panel.hidden=choice==='accepted'||choice==='rejected';
   panel.innerHTML=`<h2 id="cw-cookie-title" tabindex="-1">Cookie preferences</h2>
-    <p>We save your cookie choice. With your permission, Google Analytics cookies help us measure website visits and how visitors use our quote pages. You can reject analytics cookies and still browse and request a quote. <a href="/privacy.html#cookies">Privacy Policy</a></p>
+    <p>Optional Google Analytics cookies measure site and quote-page use. You can reject them and still request a quote. <a href="/privacy.html#cookies">Privacy Policy</a></p>
     <div class="cw-cookie-actions"><button type="button" data-choice="rejected">Reject optional cookies</button><button type="button" data-choice="accepted">Accept analytics cookies</button></div>`;
   const styles=document.createElement('style');
   styles.textContent=`
@@ -47,6 +47,13 @@
     .cw-cookie-banner a{color:#714b13;text-decoration:underline}
     .cw-cookie-actions{display:flex;flex-wrap:wrap;gap:.5rem}
     .cw-cookie-actions button{flex:1 1 auto;min-height:44px;border:1px solid #706b61;border-radius:6px;padding:.4rem .65rem;background:#fff;color:#222;font:600 .875rem/1.3 system-ui,sans-serif;cursor:pointer}
+    @media (max-width:600px){
+      .cw-cookie-banner{left:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom, 0px));width:calc(100% - 1.5rem);max-height:calc(100dvh - 1.5rem);padding:.625rem .75rem;font-size:.8125rem;line-height:1.35}
+      .cw-cookie-banner h2{font-size:.9375rem;margin-bottom:.25rem}
+      .cw-cookie-banner p{margin-bottom:.5rem}
+      .cw-cookie-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.375rem}
+      .cw-cookie-actions button{padding:.25rem;font-size:.75rem}
+    }
     .cw-cookie-actions button:hover{background:#f1ede5}
     .cw-cookie-banner :focus-visible,.cw-cookie-settings:focus-visible{outline:2px solid #946200;outline-offset:2px}
     .cw-cookie-settings{margin:0;padding:0;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;white-space:nowrap}
