@@ -193,7 +193,7 @@
     display: none;
   }
 
-  .source-home .home-banner > #hero h2 {
+  .source-home .home-banner > #hero h1 {
     font-size: clamp(1.35rem, 5.2vw, 2rem) !important;
     margin-bottom: 12px !important;
   }
@@ -221,11 +221,11 @@
     padding-block: 6px;
   }
 
-  .source-home .home-banner > #hero h2 {
+  .source-home .home-banner > #hero h1 {
     font-size: 1.25rem !important;
   }
 
-  .source-home .home-banner > #hero h2 br {
+  .source-home .home-banner > #hero h1 br {
     display: none;
   }
 }
