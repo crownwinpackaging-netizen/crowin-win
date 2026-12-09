@@ -1,0 +1,29 @@
+#eu-trademark { scroll-margin-top: 105px; }
+.cw-trademark-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  padding: clamp(20px, 4vw, 48px);
+  border: 1px solid #6c5834;
+  border-radius: 12px;
+  background: #141218;
+  color: #f7f3eb;
+}
+.cw-trademark-panel h2 { margin: 0 0 14px; text-align: left; }
+.cw-trademark-panel h2 em { color: #e4c47d; }
+.cw-trademark-panel p { margin: 0 0 20px; color: #d3ced4; }
+.cw-trademark-panel dl { margin: 0 0 22px; }
+.cw-trademark-panel dl div { display: grid; grid-template-columns: 132px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid #413846; }
+.cw-trademark-panel dt { font-weight: 600; }
+.cw-trademark-panel dd { margin: 0; color: #dfd9df; overflow-wrap: anywhere; }
+.cw-trademark-panel a, .cw-trademark-inline a { color: #e4c47d; text-decoration: underline; text-underline-offset: .22em; }
+.cw-trademark-panel figure { margin: 0; min-width: 0; }
+.cw-trademark-panel figure a { display: block; }
+.cw-trademark-panel img { display: block; width: 100%; height: auto; border-radius: 4px; background: white; }
+.cw-trademark-panel figcaption { margin-top: 11px; font-size: .875rem; color: #dfd9df; }
+.cw-trademark-inline { display: inline-block; }
+@media (max-width: 760px) {
+  .cw-trademark-panel { grid-template-columns: 1fr; }
+  .cw-trademark-panel dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
