@@ -170,20 +170,55 @@ if (!document.querySelector('a.floating-wa, a.cw-floating-whatsapp')) {
 }
 
 const toggle=document.querySelector('.nav-toggle'), links=document.querySelector('#navLinks');
-// Surface the FAQ beside Blog on pages using the shared navigation.
-if (links) {
+const blog = links?.querySelector(':scope > li > a[href="blog.html"]');
+if (blog) {
+  const blogItem = blog.parentElement;
   const faq = links.querySelector('.dropdown-menu a[href="support.html"]');
-  const blog = links.querySelector(':scope > li > a[href="blog.html"]');
-  if (faq && blog && !links.querySelector(':scope > li > a[href="support.html"]')) {
+  if (faq && !links.querySelector(':scope > li > a[href="support.html"]')) {
     faq.textContent = 'FAQ';
-    blog.parentElement.after(faq.parentElement);
+    blogItem.after(faq.parentElement);
   }
+
+  const blogToggle = document.createElement('button');
+  blogToggle.type = 'button';
+  blogToggle.className = 'dropdown-toggle';
+  blogToggle.setAttribute('aria-controls', 'drop-blog');
+  blogToggle.setAttribute('aria-expanded', 'false');
+  blogToggle.innerHTML = 'Blog <span aria-hidden="true">⌄</span>';
+
+  const blogMenu = document.createElement('ul');
+  blogMenu.id = 'drop-blog';
+  blogMenu.className = 'dropdown-menu';
+  blogMenu.hidden = true;
+  blogMenu.innerHTML = `
+    <li><a href="/blog.html">Packaging Guides</a></li>
+    <li><a href="/packaging-solution-case-studies.html">Packaging Solution Case Studies</a></li>
+  `;
+  blogItem.classList.add('nav-dropdown', 'cw-blog-dropdown');
+  blogItem.replaceChildren(blogToggle, blogMenu);
+
+  const desktopNav = matchMedia('(min-width: 769px)');
+  blogItem.addEventListener('pointerenter', (event) => {
+    if (desktopNav.matches && event.pointerType === 'mouse') {
+      closeDropdowns(blogToggle);
+      setDropdownOpen(blogToggle, true);
+    }
+  });
+  blogItem.addEventListener('pointerleave', (event) => {
+    if (desktopNav.matches && event.pointerType === 'mouse' && !blogItem.contains(document.activeElement)) {
+      setDropdownOpen(blogToggle, false);
+    }
+  });
 }
 const dropdowns=[...document.querySelectorAll('.dropdown-toggle')];
-function closeDropdowns(except){dropdowns.forEach(b=>{if(b!==except){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true}})}
+function setDropdownOpen(toggle, open) {
+  toggle.setAttribute('aria-expanded', String(open));
+  document.getElementById(toggle.getAttribute('aria-controls')).hidden = !open;
+}
+function closeDropdowns(except){dropdowns.forEach(b=>{if(b!==except)setDropdownOpen(b,false)})}
 if(toggle&&links&&!toggle.hasAttribute('onclick')){toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));links.classList.toggle('open',open);if(!open)closeDropdowns()})}
 if(toggle&&links){links.querySelectorAll('a[href]').forEach(link=>link.addEventListener('click',()=>{toggle.setAttribute('aria-expanded','false');links.classList.remove('open');links.style.removeProperty('display')}))}
-dropdowns.forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';closeDropdowns(b);b.setAttribute('aria-expanded',String(open));document.getElementById(b.getAttribute('aria-controls')).hidden=!open}));
+dropdowns.forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';closeDropdowns(b);setDropdownOpen(b,open)}));
 document.addEventListener('click',e=>{if(!e.target.closest('.nav-dropdown'))closeDropdowns()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const open=dropdowns.find(b=>b.getAttribute('aria-expanded')==='true');if(open){closeDropdowns();open.focus()}else if(toggle.getAttribute('aria-expanded')==='true'){toggle.setAttribute('aria-expanded','false');links.classList.remove('open');toggle.focus()}});
 const catalogPagination = document.querySelector('.catalog-pagination');

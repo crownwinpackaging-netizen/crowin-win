@@ -267,9 +267,10 @@ footer,.footer-tagline{color:#5B5245!important}
 
 /* ===== Products mega 下拉：鼠标悬停自动展开 + 缩略图（2026-09-19 夜）===== */
 @media(min-width:769px){
-  .nav-dropdown:hover>.dropdown-menu,.nav-dropdown:focus-within>.dropdown-menu{display:block!important}
-  .nav-dropdown:hover>.dropdown-menu[hidden],.nav-dropdown:focus-within>.dropdown-menu[hidden]{display:block!important}
+  .nav-dropdown:not(.cw-blog-dropdown):hover>.dropdown-menu,.nav-dropdown:not(.cw-blog-dropdown):focus-within>.dropdown-menu{display:block!important}
+  .nav-dropdown:not(.cw-blog-dropdown):hover>.dropdown-menu[hidden],.nav-dropdown:not(.cw-blog-dropdown):focus-within>.dropdown-menu[hidden]{display:block!important}
   .nav-dropdown{padding-bottom:6px}
+  .cw-blog-dropdown > .dropdown-menu { left: auto; right: 0; min-width: 255px; }
   .cw-mega{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(940px,94vw);
     padding:16px!important;background:#12121a!important;border:1px solid rgba(201,168,76,.28)!important;border-radius:14px;
     box-shadow:0 28px 60px rgba(0,0,0,.55);columns:unset}
