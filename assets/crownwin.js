@@ -170,6 +170,7 @@ if (!document.querySelector('a.floating-wa, a.cw-floating-whatsapp')) {
 }
 
 const toggle=document.querySelector('.nav-toggle'), links=document.querySelector('#navLinks');
+let hoveredBlogToggle;
 const blog = links?.querySelector(':scope > li > a[href="blog.html"]');
 if (blog) {
   const blogItem = blog.parentElement;
@@ -199,7 +200,8 @@ if (blog) {
 
   const desktopNav = matchMedia('(min-width: 769px)');
   blogItem.addEventListener('pointerenter', (event) => {
-    if (desktopNav.matches && event.pointerType === 'mouse') {
+    if (desktopNav.matches && event.pointerType === 'mouse' && blogMenu.hidden) {
+      hoveredBlogToggle = blogToggle;
       closeDropdowns(blogToggle);
       setDropdownOpen(blogToggle, true);
     }
@@ -212,13 +214,20 @@ if (blog) {
 }
 const dropdowns=[...document.querySelectorAll('.dropdown-toggle')];
 function setDropdownOpen(toggle, open) {
+  if (!open && toggle === hoveredBlogToggle) hoveredBlogToggle = undefined;
   toggle.setAttribute('aria-expanded', String(open));
   document.getElementById(toggle.getAttribute('aria-controls')).hidden = !open;
 }
 function closeDropdowns(except){dropdowns.forEach(b=>{if(b!==except)setDropdownOpen(b,false)})}
 if(toggle&&links&&!toggle.hasAttribute('onclick')){toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));links.classList.toggle('open',open);if(!open)closeDropdowns()})}
 if(toggle&&links){links.querySelectorAll('a[href]').forEach(link=>link.addEventListener('click',()=>{toggle.setAttribute('aria-expanded','false');links.classList.remove('open');links.style.removeProperty('display')}))}
-dropdowns.forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';closeDropdowns(b);setDropdownOpen(b,open)}));
+dropdowns.forEach(button => button.addEventListener('click', (event) => {
+  const openedByHover = button === hoveredBlogToggle;
+  const open = button.getAttribute('aria-expanded') !== 'true' || (openedByHover && event.detail > 0);
+  if (openedByHover) hoveredBlogToggle = undefined;
+  closeDropdowns(button);
+  setDropdownOpen(button, open);
+}));
 document.addEventListener('click',e=>{if(!e.target.closest('.nav-dropdown'))closeDropdowns()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const open=dropdowns.find(b=>b.getAttribute('aria-expanded')==='true');if(open){closeDropdowns();open.focus()}else if(toggle.getAttribute('aria-expanded')==='true'){toggle.setAttribute('aria-expanded','false');links.classList.remove('open');toggle.focus()}});
 const catalogPagination = document.querySelector('.catalog-pagination');
