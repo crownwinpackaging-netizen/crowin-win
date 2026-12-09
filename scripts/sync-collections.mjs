@@ -86,8 +86,8 @@ export function syncCollections(siteRoot) {
     const productPath = join(siteRoot, page);
     const product = readFileSync(productPath, 'utf8');
     if (product.includes('class="pdp-order-details"')) {
-      const updated = product.replace(/(<dt>Sample lead time<\/dt>\s*<dd>)[^<]*(<\/dd>)/g,
-        (_, open, close) => open + sampleLeadTime + close);
+      const updated = product.replace(/(<dt>Sample lead time<\/dt>\s*<dd>)([^<]*)(<\/dd>)/g,
+        (_, open, value, close) => open + (value === 'Confirmed with quote' ? value : sampleLeadTime) + close);
       if (updated !== product) updates.set(productPath, updated);
       continue;
     }
@@ -100,12 +100,12 @@ export function syncCollections(siteRoot) {
     const file = join(siteRoot, page);
     const html = updates.get(file) ?? readFileSync(file, 'utf8');
     const normalized = html
-      .replace(/(<span class="meta-key">MOQ<\/span>\s*<span class="meta-val">)[^<]*(<\/span>)/g,
-        (_, open, close) => open + minimumOrder + close)
-      .replace(/(<span class="meta-key">Lead time<\/span>\s*<span class="meta-val">)[^<]*(<\/span>)/g,
-        (_, open, close) => open + cardLeadTime + close)
-      .replace(/(<dt>MOQ<\/dt>\s*<dd>)[^<]*(<\/dd>)/g,
-        (_, open, close) => open + minimumOrder + close);
+      .replace(/(<span class="meta-key">MOQ<\/span>\s*<span class="meta-val">)([^<]*)(<\/span>)/g,
+        (_, open, value, close) => open + (value === 'Confirmed with quote' ? value : minimumOrder) + close)
+      .replace(/(<span class="meta-key">Lead time<\/span>\s*<span class="meta-val">)([^<]*)(<\/span>)/g,
+        (_, open, value, close) => open + (value === 'Confirmed with quote' ? value : cardLeadTime) + close)
+      .replace(/(<dt>MOQ<\/dt>\s*<dd>)([^<]*)(<\/dd>)/g,
+        (_, open, value, close) => open + (value === 'Confirmed with quote' ? value : minimumOrder) + close);
     if (normalized !== html) updates.set(file, normalized);
   }
 
