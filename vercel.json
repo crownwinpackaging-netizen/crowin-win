@@ -26,5 +26,10 @@
       "destination": "/",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/blog-clicks.mjs": {
+      "includeFiles": "blog.html"
+    }
+  }
 }
