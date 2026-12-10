@@ -24,11 +24,14 @@
           meta.className = 'blog-card-meta';
           label = document.createElement('span');
           label.className = 'blog-click-count';
+          label.setAttribute('role', 'img');
           date.replaceWith(meta);
           meta.append(date, label);
           labels.set(card, label);
         }
-        label.textContent = formatter.format(count) + (count === 1 ? ' click' : ' clicks');
+        const number = formatter.format(count);
+        label.textContent = number;
+        label.setAttribute('aria-label', number + (count === 1 ? ' click' : ' clicks'));
       }
     } catch {
       // Leave the listing usable if the counter cannot be loaded.
