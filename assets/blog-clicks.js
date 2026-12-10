@@ -31,7 +31,7 @@
         }
         const number = formatter.format(count);
         label.textContent = number;
-        label.setAttribute('aria-label', number + (count === 1 ? ' click' : ' clicks'));
+        label.setAttribute('aria-label', number + (count === 1 ? ' recorded visit' : ' recorded visits'));
       }
     } catch {
       // Leave the listing usable if the counter cannot be loaded.
