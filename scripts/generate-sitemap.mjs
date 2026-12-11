@@ -7,6 +7,14 @@ const siteRoot = process.cwd();
 syncCollections(siteRoot);
 const baseUrl = 'https://www.cwpackingbox.com';
 const excludedPages = new Set(['404.html', 'index.html', 'thank-you.html']);
+const vercelConfig = JSON.parse(readFileSync(join(siteRoot, 'vercel.json'), 'utf8'));
+for (const rule of vercelConfig.headers ?? []) {
+  const pageName = rule.source.match(/^\/([\w-]+\.html)$/)?.[1];
+  const blocksIndexing = rule.headers.some(({ key, value }) =>
+    key.toLowerCase() === 'x-robots-tag' && /\bnoindex\b/i.test(value),
+  );
+  if (pageName && blocksIndexing) excludedPages.add(pageName);
+}
 
 const pages = readdirSync(siteRoot, { withFileTypes: true })
   .filter((entry) => entry.isFile() && entry.name.endsWith('.html'))
