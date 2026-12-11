@@ -29,7 +29,7 @@
   ],
   "functions": {
     "api/blog-clicks.mjs": {
-      "includeFiles": "blog.html"
+      "includeFiles": "{blog.html,packaging-solution-case-studies.html}"
     }
   }
 }

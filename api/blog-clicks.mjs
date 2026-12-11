@@ -30,12 +30,30 @@ const historicalViews = {
   "/blog-foldable-boxes-shipping-cost.html": 5,
   "/blog-choose-gift-box-structure.html": 2,
   "/blog-packaging-brief-checklist.html": 3,
-  "/blog-custom-box-inserts-guide.html": 11
+  "/blog-custom-box-inserts-guide.html": 11,
+  // Case studies went live with counting on 2026-12-11. GA4 history covers December 9–10.
+  "/case-study-spa-paper-gift-bags.html": 1,
+  "/case-study-burgundy-jewelry-gift-bags.html": 2
 };
-const allowedArticles = readFile('blog.html', 'utf8').then((html) => new Set(
-  Array.from(html.matchAll(/<a class="cw-guide" href="\/?(blog-[a-z0-9-]+\.html)"/g),
-    ([, path]) => '/' + path)
-));
+const listingFiles = ['blog.html', 'packaging-solution-case-studies.html'];
+
+async function loadAllowedArticles() {
+  const pages = await Promise.all(listingFiles.map((path) => readFile(path, 'utf8')));
+  return new Set(pages.flatMap((html) => Array.from(
+    html.matchAll(/<a class="cw-guide" href="\/?((?:blog|case-study)-[a-z0-9-]+\.html)"/g),
+    ([, path]) => '/' + path,
+  )));
+}
+
+let allowedArticles;
+
+function getAllowedArticles() {
+  allowedArticles ??= loadAllowedArticles().catch((error) => {
+    allowedArticles = undefined;
+    throw error;
+  });
+  return allowedArticles;
+}
 
 async function readClicks() {
   const result = await get(file, { ...storage, useCache: false });
@@ -88,14 +106,14 @@ export default {
     try {
       if (request.method === 'GET') {
         const { clicks } = await readClicks();
-        const totals = Object.fromEntries(Array.from(await allowedArticles, (path) => [
+        const totals = Object.fromEntries(Array.from(await getAllowedArticles(), (path) => [
           path, (historicalViews[path] ?? 0) + (clicks[path] ?? 0),
         ]));
         return json({ clicks: totals }, 200, { 'Vercel-CDN-Cache-Control': 's-maxage=10' });
       }
 
       const article = url.searchParams.get('article');
-      if (!(await allowedArticles).has(article)) return json({ error: 'Unknown article' }, 400);
+      if (!(await getAllowedArticles()).has(article)) return json({ error: 'Unknown article' }, 400);
       await increment(article);
       return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
     } catch (error) {

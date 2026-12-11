@@ -1,5 +1,5 @@
 (() => {
-  const grid = document.getElementById('blog-guides');
+  const grid = document.querySelector('#blog-guides, #case-studies');
   if (!grid) return;
 
   const endpoint = '/api/blog-clicks';
