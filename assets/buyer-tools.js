@@ -91,6 +91,40 @@
   hint.textContent = prompts[style];
   const details = form.querySelector('#quote-optional-details');
   details.before(hint);
+  const fitPrompts = {
+  "product-black-slim-tuck-top-cartons-for-bottles": [
+    "Capped height, body and collar diameter (mm)",
+    "Filled weight, bottle material and number of designs"
+  ],
+  "lipstick-set-hinged-box": [
+    "Closed tube length and widest cap (mm)",
+    "Shades per set, artwork versions and units per shade"
+  ],
+  "mascara-tuck-carton": [
+    "Closed length and widest diameter (mm)",
+    "Tube profile, preferred opening end and quantity per formula"
+  ],
+  "lip-gloss-set-box": [
+    "Tube length, barrel width and cap width (mm)",
+    "Tubes per box, shade order and quantity per design"
+  ],
+  "product-teal-magnetic-skincare-set-box": [
+    "Each bottle, jar and tube size with cap (mm)",
+    "Items per routine, filled weights and number of sets per version"
+  ]
+};
+  if (Object.hasOwn(fitPrompts, item)) {
+    const [sizes, brief] = fitPrompts[item];
+    const dimensions = form.elements.dimensions;
+    const label = dimensions.closest('label');
+    label.firstChild.textContent = sizes + ' (optional)';
+    label.classList.add('wide','form-full');
+    dimensions.placeholder = 'Add sizes if known';
+    form.elements.quantity.closest('label').parentElement.append(label);
+    form.elements.details.placeholder = brief;
+    hint.textContent = 'Useful details to add below · ' + brief;
+    details.querySelector('summary').textContent = 'Add project details or company name';
+  }
   if (style !== 'size-check' && style !== 'bag-fit') return;
   if (params.get('from') !== (style === 'size-check' ? 'blog-how-to-measure-box-dimensions' : 'blog-gift-bag-sizes-for-gift-boxes')) return;
   try {
