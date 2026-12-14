@@ -91,38 +91,55 @@
   hint.textContent = prompts[style];
   const details = form.querySelector('#quote-optional-details');
   details.before(hint);
-  const fitPrompts = {
-  "product-black-slim-tuck-top-cartons-for-bottles": [
-    "Capped height, body and collar diameter (mm)",
-    "Filled weight, bottle material and number of designs"
-  ],
-  "lipstick-set-hinged-box": [
-    "Closed tube length and widest cap (mm)",
-    "Shades per set, artwork versions and units per shade"
-  ],
-  "mascara-tuck-carton": [
-    "Closed length and widest diameter (mm)",
-    "Tube profile, preferred opening end and quantity per formula"
-  ],
-  "lip-gloss-set-box": [
-    "Tube length, barrel width and cap width (mm)",
-    "Tubes per box, shade order and quantity per design"
-  ],
-  "product-teal-magnetic-skincare-set-box": [
-    "Each bottle, jar and tube size with cap (mm)",
-    "Items per routine, filled weights and number of sets per version"
-  ]
-};
-  if (Object.hasOwn(fitPrompts, item)) {
-    const [sizes, brief] = fitPrompts[item];
-    const dimensions = form.elements.dimensions;
+  // The same product example can lead to two different orders.
+  const formats = {
+    'product-black-slim-tuck-top-cartons-for-bottles': [
+      'Capped height, body and collar diameter (mm)',
+      ['Serum bottle carton', 'Total cartons', 'Bottle material, filled weight and cartons per design'],
+      ['Serum carton with paper support', 'Total cartons', 'Filled weight, shoulder height and where the support should sit']
+    ],
+    'lipstick-set-hinged-box': [
+      'Closed tube length and widest cap (mm)',
+      ['Hinged lipstick set box', 'Total gift boxes', 'Tubes per set, shade order and sets per version'],
+      ['Single lipstick carton', 'Total cartons', 'Cartons per shade and where to print the shade code']
+    ],
+    'mascara-tuck-carton': [
+      'Closed length and widest diameter (mm)',
+      ['Printed mascara tuck carton', 'Total cartons', 'Opening end, artwork versions and cartons per formula'],
+      ['Mascara carton with paper locator', 'Total cartons', 'Tube profile, position of the widest point and label orientation']
+    ],
+    'lip-gloss-set-box': [
+      'Tube length, barrel width and cap width (mm)',
+      ['Multi-shade lip gloss tray box', 'Total gift boxes', 'Tubes per tray, shade order and sets per version'],
+      ['Individual lip gloss carton', 'Total cartons', 'Cartons per shade, cap shape and preferred print finish']
+    ],
+    'product-teal-magnetic-skincare-set-box': [
+      'Each bottle, jar and tube size with cap (mm)',
+      ['Magnetic skincare set with fitted tray', 'Total gift boxes', 'Items per set, filled weights and preferred layout'],
+      ['Shared skincare box with two insert layouts', 'Total outer boxes', 'Box count for each tray layout, items per version and filled weights']
+    ]
+  };
+  if (Object.hasOwn(formats, item)) {
+    const [sizes, ...options] = formats[item];
+    const { dimensions, quantity, product } = form.elements;
     const label = dimensions.closest('label');
     label.firstChild.textContent = sizes + ' (optional)';
     label.classList.add('wide','form-full');
     dimensions.placeholder = 'Add sizes if known';
-    form.elements.quantity.closest('label').parentElement.append(label);
-    form.elements.details.placeholder = brief;
-    hint.textContent = 'Useful details to add below · ' + brief;
+    const quantityLabel = quantity.closest('label');
+    quantityLabel.parentElement.append(label);
+    const intro = form.querySelector('.form-intro');
+    if (intro) intro.textContent = 'Name, email and product are required. Add the total box count and delivery country if known.';
+    const updateFormat = value => {
+      const match = options.find(([name]) => name === value.trim());
+      const [, units, brief] = match || ['', 'Total boxes', 'Product type, box count per design and preferred finish'];
+      quantityLabel.firstChild.textContent = units + ' (optional)';
+      form.elements.details.placeholder = brief;
+      hint.textContent = 'Optional project details · ' + brief;
+      label.firstChild.textContent = (match ? sizes : 'Dimensions and units') + ' (optional)';
+    };
+    updateFormat(product.value || params.get('product') || '');
+    product.addEventListener('input', () => updateFormat(product.value));
     details.querySelector('summary').textContent = 'Add project details or company name';
   }
   if (style !== 'size-check' && style !== 'bag-fit') return;
