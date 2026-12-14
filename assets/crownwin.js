@@ -38,6 +38,13 @@
   panel.innerHTML=`<h2 id="cw-cookie-title" tabindex="-1">Cookie preferences</h2>
     <p>Optional Google Analytics cookies measure site and quote-page use. You can reject them and still request a quote. <a href="/privacy.html#cookies">Privacy Policy</a></p>
     <div class="cw-cookie-actions"><button type="button" data-choice="rejected">Reject optional cookies</button><button type="button" data-choice="accepted">Accept analytics cookies</button></div>`;
+  const ar = document.documentElement.lang === 'ar';
+  if (ar) {
+    panel.querySelector('h2').textContent = 'تفضيلات ملفات تعريف الارتباط';
+    panel.querySelector('p').innerHTML = 'نستخدم ملفات Google Analytics الاختيارية لقياس استخدام الموقع وصفحة طلب السعر. يمكنك رفضها وطلب عرض سعر. <a href="/privacy.html#cookies">سياسة الخصوصية</a>';
+    panel.querySelector('[data-choice="rejected"]').textContent = 'رفض الملفات الاختيارية';
+    panel.querySelector('[data-choice="accepted"]').textContent = 'قبول ملفات التحليلات';
+  }
   const styles=document.createElement('style');
   styles.textContent=`
     .cw-cookie-banner[hidden]{display:none}
@@ -54,6 +61,23 @@
       .cw-cookie-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.375rem}
       .cw-cookie-actions button{padding:.25rem;font-size:.75rem}
     }
+    @media (max-width: 600px) {
+      body:has(.cw-cookie-banner:not([hidden])) :is(a.floating-wa,a.cw-floating-whatsapp) {
+        top: 10px !important; bottom: auto !important; right: 76px !important; left: auto !important;
+        width: 44px !important; height: 44px !important; min-width: 0 !important;
+        padding: 0 !important; z-index: 1090 !important; border-radius: 50% !important;
+      }
+      html[dir="rtl"] body:has(.cw-cookie-banner:not([hidden])) :is(a.floating-wa,a.cw-floating-whatsapp) {
+        left: 76px !important; right: auto !important;
+      }
+      body:has(.cw-cookie-banner:not([hidden])) :is(a.floating-wa,a.cw-floating-whatsapp) svg {
+        width: 26px !important; height: 26px !important;
+      }
+    }
+    @media (max-width: 359px) {
+      body:has(.cw-cookie-banner:not([hidden])) :is(nav,.landing-header) .logo img {max-width:46vw !important;height:auto !important}
+      body:has(.cw-cookie-banner:not([hidden])) .landing-logo img {max-width:45vw !important;height:auto !important}
+    }
     .cw-cookie-actions button:hover{background:#f1ede5}
     .cw-cookie-banner :focus-visible,.cw-cookie-settings:focus-visible{outline:2px solid #946200;outline-offset:2px}
     .cw-cookie-settings{margin:0;padding:0;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;white-space:nowrap}
@@ -65,7 +89,7 @@
   const settings=document.createElement('button');
   settings.type='button';
   settings.className='cw-cookie-settings';
-  settings.textContent='Cookie Settings';
+  settings.textContent=ar ? 'إعدادات ملفات تعريف الارتباط' : 'Cookie Settings';
   const footer=document.querySelector('footer');
   const policyLink=footer?.querySelector('.footer-bottom a[href$="terms.html"], .footer-bottom a[href$="privacy.html"]');
   if(policyLink){
@@ -289,7 +313,16 @@ if (catalogPagination) {
   });
   renderCatalog();
 }
-const back=document.querySelector('.back-top');window.addEventListener('scroll',()=>{back.hidden=window.scrollY<600},{passive:true});back.addEventListener('click',()=>{window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});document.querySelector('.logo').focus()});
+const back = document.querySelector('.back-top');
+if (back) {
+  const updateBackButton = () => { back.hidden = window.scrollY < 600; };
+  updateBackButton();
+  window.addEventListener('scroll', updateBackButton, {passive: true});
+  back.addEventListener('click', () => {
+    window.scrollTo({top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    document.querySelector('.logo, .landing-logo')?.focus({preventScroll: true});
+  });
+}
 document.querySelectorAll('#quoteForm, #rfq').forEach(function(form){
  const formId=form.id==='quoteForm'?'homepage_quote':'quote_page';
  form.addEventListener('submit',function(){try{sessionStorage.setItem('cw_pending_quote',formId)}catch(e){}});
@@ -298,9 +331,18 @@ document.querySelectorAll('#quoteForm, #rfq').forEach(function(form){
 document.addEventListener('click',function(event){
  const link=event.target.closest('a[href]');
  if(!link)return;
- const params={link_url:link.href,link_text:(link.textContent.trim()||link.getAttribute('aria-label')||'').slice(0,100),page_location:location.href};
+ const params = {
+  link_url: link.protocol === 'mailto:' ? 'mailto:' : (link.origin + link.pathname),
+  link_text: link.protocol === 'mailto:' ? 'Email' : (link.textContent.trim() || link.getAttribute('aria-label') || '').slice(0, 100),
+  page_location: location.origin + location.pathname
+ };
  if(link.href.indexOf('mailto:')===0)window.gtag&&window.gtag('event','email_click',params);
- if(link.href.indexOf('wa.me/')>-1)window.gtag&&window.gtag('event','whatsapp_click',params);
+ if (link.hostname === 'wa.me') {
+  params.contact_placement = link.matches('.floating-wa,.cw-floating-whatsapp') ? 'floating'
+    : link.closest('header,nav') ? 'navigation' : link.closest('footer') ? 'footer'
+    : link.closest('.hero-actions,.pdp-hero-cta') ? 'hero' : 'content';
+  window.gtag?.('event','whatsapp_click',params);
+ }
  if(link.hasAttribute('download')||/\.(pdf|zip|docx?|xlsx?|csv)$/i.test(link.pathname))window.gtag&&window.gtag('event','file_download',params);
 });
 document.querySelectorAll('.zoom-image').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const modal=document.createElement('dialog');modal.className='lightbox';const image=document.createElement('img');image.src=link.href;image.alt=link.querySelector('img').alt;const close=document.createElement('button');close.textContent='×';close.setAttribute('aria-label','Close image');modal.append(image,close);document.body.append(modal);modal.showModal();close.focus();const dismiss=()=>{modal.close();modal.remove();link.focus()};close.addEventListener('click',dismiss);modal.addEventListener('click',e=>{if(e.target===modal)dismiss()});modal.addEventListener('cancel',e=>{e.preventDefault();dismiss()})}));
@@ -317,7 +359,16 @@ if(form){
   sourceField.value = enquirySource;
   form.appendChild(sourceField);
  }
- function prepare(){if(!form.reportValidity())return null;const d=new FormData(form);const brief=`Hello Crown Win,\n\nI would like to discuss custom packaging.\n\nName: ${d.get('name')}\nWork email: ${d.get('email')}\nCompany: ${d.get('company')}\nDelivery country: ${d.get('country')}\nPackaging: ${d.get('product')}\nQuantity: ${d.get('quantity')}\nProduct dimensions: ${d.get('dimensions')}\nMatching paper bags: ${d.has('bags')?'Yes':'Not requested'}\nAssess foldable structure: ${d.has('foldable')?'Yes':'Not requested'}\n\nProject details:\n${d.get('details')}\n\nPlease advise suitable options and the next steps.`;document.querySelector('#draft').hidden=false;document.querySelector('#draft-text').value=brief;document.querySelector('#email-draft').href='mailto:kevinlu@box-label.com?subject='+encodeURIComponent('Packaging enquiry: '+d.get('product'))+'&body='+encodeURIComponent(brief);document.querySelector('#form-status').textContent='Brief ready. You can also copy it or send it directly using the form.';return brief}
+ let draftSubject = 'Packaging enquiry';
+ document.querySelector('#email-draft')?.addEventListener('click', () => {
+  const body = document.querySelector('#draft-text').value;
+  if (!body) return;
+  window.gtag?.('event', 'email_click', {
+   link_url: 'mailto:', link_text: 'Email draft', page_location: location.origin + location.pathname
+  });
+  location.href = 'mailto:kevinlu@box-label.com?subject='+encodeURIComponent(draftSubject)+'&body='+encodeURIComponent(body);
+ });
+ function prepare(){if(!form.reportValidity())return null;const d=new FormData(form);const brief=`Hello Crown Win,\n\nI would like to discuss custom packaging.\n\nName: ${d.get('name')}\nWork email: ${d.get('email')}\nCompany: ${d.get('company')}\nDelivery country: ${d.get('country')}\nPackaging: ${d.get('product')}\nQuantity: ${d.get('quantity')}\nProduct dimensions: ${d.get('dimensions')}\nMatching paper bags: ${d.has('bags')?'Yes':'Not requested'}\nAssess foldable structure: ${d.has('foldable')?'Yes':'Not requested'}\n\nProject details:\n${d.get('details')}\n\nPlease advise suitable options and the next steps.`;document.querySelector('#draft').hidden=false;document.querySelector('#draft-text').value=brief;draftSubject = 'Packaging enquiry: '+d.get('product');document.querySelector('#form-status').textContent='Brief ready. You can also copy it or send it directly using the form.';return brief}
  document.querySelector('#copy-brief').addEventListener('click',async()=>{const brief=prepare();if(!brief)return;try{await navigator.clipboard.writeText(brief);document.querySelector('#form-status').textContent='Brief copied. Paste it into an email to kevinlu@box-label.com.'}catch{const text=document.querySelector('#draft-text');text.focus();text.select();document.querySelector('#form-status').textContent='Your brief is selected below. Copy it into your email.'}});
 }
 /* ===== 首页报价表单 #quoteForm（2026-09-20，照 xinhua site.js）===== */

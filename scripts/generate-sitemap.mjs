@@ -8,6 +8,15 @@ syncCollections(siteRoot);
 const baseUrl = 'https://www.cwpackingbox.com';
 const excludedPages = new Set(['404.html', 'index.html', 'thank-you.html']);
 
+// Also respect the literal noindex routes deployed by Vercel.
+const { headers = [] } = JSON.parse(readFileSync(join(siteRoot, 'vercel.json'), 'utf8'));
+for (const rule of headers) {
+  if (rule.headers.some(({ key, value }) =>
+    key.toLowerCase() === 'x-robots-tag' && /\bnoindex\b/i.test(value))) {
+    excludedPages.add(rule.source.replace(/^\//, ''));
+  }
+}
+
 const pages = readdirSync(siteRoot, { withFileTypes: true })
   .filter((entry) => entry.isFile() && entry.name.endsWith('.html'))
   .map((entry) => entry.name)
