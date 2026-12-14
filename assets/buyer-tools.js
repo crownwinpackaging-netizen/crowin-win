@@ -61,6 +61,9 @@
   const params = new URLSearchParams(location.search);
   const style = params.get('style');
   const prompts = {
+    'cosmetic-skincare': 'Include closed dimensions and the number of items per box. For bottles, measure with caps or pumps fitted.',
+    'cosmetic-makeup': 'Include the size of each item, shades per set and quantity per design.',
+    'cosmetic-serum': 'Include the full bottle height with the dropper fitted, collar width and filled weight.',
     'single-perfume': 'For one perfume bottle, include the capped height, widest point and filled weight if known.',
     'vial-set': 'For a discovery set, include the number of vials, capped length and diameter of each vial.',
     'tool-set': 'For a fitted tray, include the roller head width and the widest point of the gua sha stone.',
@@ -81,7 +84,8 @@
   };
   field('packaging_option', style);
   const item = params.get('item');
-  if (/^product-[a-z0-9-]{1,90}$/.test(item || '')) field('reference_page', item + '.html');
+  const cosmeticPages = ["lipstick-set-hinged-box", "lip-gloss-set-box", "eyeliner-window-carton", "mascara-tuck-carton", "eyelash-hinged-insert-box", "cosmetic-counter-display-box", "sheet-mask-carton", "face-cleanser-tuck-carton"];
+  if (cosmeticPages.includes(item) || /^product-[a-z0-9-]{1,90}$/.test(item || '')) field('reference_page', item + '.html');
   const hint = document.createElement('p');
   hint.className = 'cw-context';
   hint.textContent = prompts[style];
