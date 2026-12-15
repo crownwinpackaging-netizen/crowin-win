@@ -136,7 +136,7 @@ if(location.pathname.endsWith('/thank-you.html')){
 if (!document.querySelector('a.floating-wa, a.cw-floating-whatsapp')) {
   const whatsapp = document.createElement('a');
   whatsapp.className = 'cw-floating-whatsapp';
-  whatsapp.href = 'https://wa.me/85270251822';
+  whatsapp.href = websiteInquiry();
   whatsapp.target = '_blank';
   whatsapp.rel = 'noopener noreferrer';
   whatsapp.setAttribute('aria-label', 'Chat with Crown Win on WhatsApp');
@@ -175,23 +175,16 @@ if (!document.querySelector('a.floating-wa, a.cw-floating-whatsapp')) {
   document.body.append(whatsapp);
 }
 
-// Include the page address in the floating WhatsApp enquiry.
-{
-  const page = new URL(location.pathname, location.origin);
-  for (const link of document.querySelectorAll('a.floating-wa, a.cw-floating-whatsapp')) {
-    const chat = new URL(link.href);
-    if (chat.hostname !== 'wa.me') continue;
-
-    const message = chat.searchParams.get('text') ||
-      'Hi Crown Win, could you send me a quote for custom packaging?';
-    const pageLine = 'Page: ' + page.href;
-    const pageLinePattern = /^Page: https?:\/\/[^\r\n]+/m;
-    chat.searchParams.set('text', pageLinePattern.test(message)
-      ? message.replace(pageLinePattern, () => pageLine)
-      : message.trimEnd() + '\n\n' + pageLine);
-    link.href = chat.href;
-  }
+// Static links already identify the chosen product and source page.
+function websiteInquiry() {
+  const page = location.origin + location.pathname;
+  const lines = ["Hi Crown Win, I'm a potential customer interested in custom packaging."];
+  const heading = document.querySelector('h1')?.textContent.trim().replace(/\s+/g, ' ');
+  if (heading) lines.push('Page I viewed: ' + heading);
+  lines.push('Source page: ' + page);
+  return 'https://wa.me/85270251822?text=' + encodeURIComponent(lines.join('\n'));
 }
+
 
 const toggle=document.querySelector('.nav-toggle'), links=document.querySelector('#navLinks');
 let hoveredBlogToggle;
@@ -398,7 +391,7 @@ if(form){
   }
   form.addEventListener('submit',function(ev){
    var file=fileInput&&fileInput.files&&fileInput.files[0];
-   if(file&&file.size>10*1024*1024){ev.preventDefault();showStatus('The selected file is over 10MB. Choose a smaller file before sending.', 'https://wa.me/'+wa, 'Contact us on WhatsApp');return}
+   if(file&&file.size>10*1024*1024){ev.preventDefault();showStatus('The selected file is over 10MB. Choose a smaller file before sending.', websiteInquiry(), 'Contact us on WhatsApp');return}
    var btn=form.querySelector('button[type="submit"]');if(btn){btn.disabled=true;btn.textContent='Sending...'}
   });
   console.info(TAG,'ready');
