@@ -1,0 +1,205 @@
+@font-face{font-family:CWPAMontserrat;src:url('./Montserrat.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:CWPADM;src:url('./DMSerifDisplay-Italic.ttf') format('truetype');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:CWPAManrope;src:url('./Manrope.ttf') format('truetype');font-weight:200 800;font-display:swap}
+#cwpa-banner *{box-sizing:border-box}
+#cwpa-banner{--gold:#e7c889;--ink:#12121a;--margin:6.05vw;--bar:clamp(72px,5.75vw,94px)}
+#cwpa-banner a, #cwpa-banner button{font:inherit;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+#cwpa-banner button{border:none;background:none;cursor:pointer;padding:0}
+#cwpa-banner svg{display:block;width:1.26em;height:1.26em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#cwpa-banner button:focus-visible, #cwpa-banner a:focus-visible{outline:2px solid #ca9942;outline-offset:4px}
+#cwpa-banner .cwpa-action, #cwpa-banner .cwpa-listen, #cwpa-banner .cwpa-controls, #cwpa-banner .cwpa-chap, #cwpa-banner .cwpa-tools, #cwpa-banner .cwpa-primary, #cwpa-banner .cwpa-secondary{display:flex;align-items:center}
+#cwpa-banner{position:relative;isolation:isolate;overflow:hidden;color:#faf8f4;background:#0a0a0f;height:clamp(42vw,calc(100vh - var(--bar)),62vw);height:clamp(42vw,calc(100svh - var(--bar)),62vw);min-height:465px}
+#cwpa-banner #cwpa-film{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:77% 50%;z-index:-3;background:#0a0a0f}
+#cwpa-banner:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(8,7,9,.08),rgba(8,7,9,.15) 39%,transparent 57%),linear-gradient(0deg,#08070b69,transparent 16%)}
+#cwpa-banner #cwpa-heroCopy{position:absolute;left:var(--margin);top:47.8%;transform:translateY(-50%);width:45vw;letter-spacing:0}
+#cwpa-banner .cwpa-copy{display:grid;align-content:start}
+#cwpa-banner .cwpa-eyebrow{display:flex;align-items:center;gap:16px;font:650 clamp(10px,.87vw,19px)/1.35 CWPAMontserrat,sans-serif;letter-spacing:.215em;color:var(--gold);text-transform:uppercase}
+#cwpa-banner .cwpa-eyebrow:before{content:"";height:1.5px;width:clamp(36px,3.3vw,84px);background:#d8b262;display:block}
+#cwpa-banner h1{font:675 clamp(48px,5.19vw,154px)/1.05 CWPAMontserrat,Arial,sans-serif;letter-spacing:-.05em;margin:1.63vw 0 0 -.055em}
+#cwpa-banner h1 span, #cwpa-banner h1 i{display:block;white-space:nowrap}
+#cwpa-banner h1 i{font:italic 400 1.194em/1.068 CWPADM,Georgia,serif;color:#e9cb91;letter-spacing:-.023em;padding:0 0 .025em}
+#cwpa-banner #cwpa-sub{margin:1.48vw 0 0;width:35.8vw;font-size:clamp(15px,1.27vw,36px);line-height:1.58;color:#f3efe9;font-weight:470;min-height:3.16em;text-wrap:pretty;letter-spacing:.005em}
+#cwpa-banner .cwpa-action{gap:clamp(22px,2.1vw,54px);margin-top:2.30vw;font:650 clamp(13px,1.02vw,28px)/1 CWPAMontserrat,sans-serif}
+#cwpa-banner .cwpa-primary{gap:1.48vw;background:#dec080;color:#17140f;padding:0 1.85vw;border-radius:3px;height:clamp(46px,4.02vw,96px);transition:background .22s}
+#cwpa-banner .cwpa-primary:hover{background:#f4d396}
+#cwpa-banner .cwpa-secondary{gap:.7vw;padding:15px 0;white-space:nowrap}
+#cwpa-banner .cwpa-secondary svg, #cwpa-banner .cwpa-primary svg{transition:transform .23s}
+#cwpa-banner .cwpa-secondary:hover svg{transform:translateX(4px)}
+#cwpa-banner .cwpa-primary:hover svg{transform:translate(2px,-2px)}
+#cwpa-banner .cwpa-controls{position:absolute;bottom:clamp(20px,3.8vh,60px);left:var(--margin);right:var(--margin);justify-content:space-between;gap:25px}
+#cwpa-banner .cwpa-chap{gap:1.35vw;font:550 clamp(13px,1.02vw,25px)/1 CWPAMontserrat,sans-serif;font-variant-numeric:tabular-nums}
+#cwpa-banner #cwpa-now{color:#efd69f}
+#cwpa-banner #cwpa-all{color:#e7dfd1bd}
+#cwpa-banner #cwpa-steps{display:flex;gap:.45vw;align-items:center}
+#cwpa-banner #cwpa-steps button{display:block;position:relative;min-width:28px;width:3.7vw;height:42px}
+#cwpa-banner #cwpa-steps button:before, #cwpa-banner #cwpa-steps button:after{content:"";position:absolute;left:0;top:50%;width:100%;height:2px;background:#fff6e555}
+#cwpa-banner #cwpa-steps button:after{background:var(--gold);transform:scaleX(var(--x,0));transform-origin:left}
+#cwpa-banner #cwpa-steps button:hover:before, #cwpa-banner #cwpa-steps button[aria-current=true]:before{background:#fff7e69c}
+#cwpa-banner .cwpa-tools{gap:clamp(10px,1.15vw,24px);font:600 clamp(12px,.92vw,19px)/1 CWPAMontserrat,Arial,sans-serif}
+#cwpa-banner .cwpa-listen{gap:8px;min-height:42px;color:#fffbf6;text-shadow:0 1px 5px #0007}
+#cwpa-banner .cwpa-listen svg{width:20px;height:20px}
+#cwpa-banner .cwpa-playCtrl{display:grid;place-items:center;border-radius:50%;height:clamp(32px,2.33vw,60px);aspect-ratio:1;text-align:center}
+#cwpa-banner .cwpa-playCtrl{height:clamp(42px,3.05vw,68px);border:1px solid #fff9ee97;background:#100e0b42}
+#cwpa-banner .cwpa-playCtrl:hover{background:#fcf5e229}
+#cwpa-banner .cwpa-playCtrl svg{width:45%;height:45%}
+#cwpa-banner .cwpa-playCtrl svg path{fill:currentColor;stroke-width:1}
+#cwpa-banner .cwpa-playCtrl .cwpa-pause rect{stroke:none;fill:currentColor}
+#cwpa-banner .cwpa-playCtrl.cwpa-stopped .cwpa-pause, #cwpa-banner .cwpa-playCtrl:not(.cwpa-stopped) .cwpa-play, #cwpa-banner .cwpa-listen.cwpa-off .cwpa-sound, #cwpa-banner .cwpa-listen:not(.cwpa-off) .cwpa-mute{display:none}
+@keyframes cwpa-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#cwpa-banner .cwpa-enter .cwpa-eyebrow{animation:cwpa-rise .37s ease both}
+#cwpa-banner .cwpa-enter h1>span{animation:cwpa-rise .47s .03s ease both}
+#cwpa-banner .cwpa-enter h1>i{animation:cwpa-rise .5s .07s ease both}
+#cwpa-banner .cwpa-enter #cwpa-sub{animation:cwpa-rise .48s .12s ease both}
+@media(min-width:1900px){
+#cwpa-banner #cwpa-sub{max-width:38vw}
+#cwpa-banner{min-height:42vw}
+}
+@media(max-width:1130px){
+#cwpa-banner{--margin:4.7vw}
+#cwpa-banner #cwpa-sub{width:39vw}
+}
+@media(max-width:980px){
+#cwpa-banner #cwpa-sub{font-size:14px;width:40vw}
+#cwpa-banner #cwpa-heroCopy{width:47vw}
+#cwpa-banner h1{font-size:5.72vw}
+}
+@media(max-width:960px) and (orientation:portrait){
+#cwpa-banner{--bar:clamp(63px,13.3vw,79px);--margin:6vw}
+#cwpa-banner{height:clamp(154vw,calc(100svh - var(--bar)),198vw);min-height:602px}
+#cwpa-banner #cwpa-film{object-position:center 36%}
+#cwpa-banner:before{background:linear-gradient(0deg,#08070a58,transparent 47%);z-index:-1}
+#cwpa-banner #cwpa-heroCopy{width:calc(100% - var(--margin)*2);top:auto;bottom:calc(6.6% + 48px);transform:none}
+#cwpa-banner .cwpa-eyebrow{font-size:clamp(10px,2.24vw,17px);gap:12px}
+#cwpa-banner .cwpa-eyebrow:before{width:28px}
+#cwpa-banner h1{font-size:clamp(41px,10.22vw,95px);margin-top:2.65vw}
+#cwpa-banner h1 i{font-size:1.17em}
+#cwpa-banner #cwpa-sub{font-size:clamp(14px,3.5vw,25px);width:100%;margin-top:3.05vw;line-height:1.46;min-height:2.92em}
+#cwpa-banner .cwpa-action{margin-top:5vw;gap:6.5vw;font-size:clamp(13px,3.19vw,24px)}
+#cwpa-banner .cwpa-primary{padding:0 5.3vw;gap:4vw;height:clamp(46px,11vw,84px)}
+#cwpa-banner .cwpa-secondary{gap:1.5vw}
+#cwpa-banner .cwpa-controls{bottom:calc(2.15% + env(safe-area-inset-bottom)/4);gap:7px}
+#cwpa-banner .cwpa-chap{gap:2vw;font-size:11px}
+#cwpa-banner #cwpa-steps{gap:1.1vw}
+#cwpa-banner #cwpa-steps button{width:4.5vw;min-width:11px}
+#cwpa-banner .cwpa-tools{gap:2.25vw}
+#cwpa-banner .cwpa-listen span{display:none}
+#cwpa-banner .cwpa-listen{padding:0 2px}
+#cwpa-banner .cwpa-playCtrl{height:39px}
+}
+@media(max-width:370px) and (orientation:portrait){
+#cwpa-banner #cwpa-sub{font-size:13px}
+#cwpa-banner .cwpa-action{font-size:12px}
+#cwpa-banner .cwpa-controls{gap:0}
+#cwpa-banner .cwpa-chap{gap:4px}
+#cwpa-banner .cwpa-tools{gap:7px}
+#cwpa-banner #cwpa-steps button{width:4.2vw}
+#cwpa-banner .cwpa-listen svg{width:17px}
+}
+@media(max-width:760px) and (orientation:landscape){
+#cwpa-banner{--bar:52px}
+#cwpa-banner{min-height:345px;height:clamp(47vw,calc(100svh - var(--bar)),62vw)}
+#cwpa-banner h1{font-size:5.6vw}
+#cwpa-banner .cwpa-eyebrow{font-size:9px}
+#cwpa-banner #cwpa-sub{font-size:12px;width:44vw}
+#cwpa-banner .cwpa-action{margin-top:12px;font-size:11px}
+#cwpa-banner .cwpa-primary{height:35px}
+#cwpa-banner .cwpa-controls{bottom:8px}
+#cwpa-banner .cwpa-tools{gap:9px}
+#cwpa-banner .cwpa-listen span{display:none}
+#cwpa-banner .cwpa-playCtrl{height:35px}
+}
+#cwpa-banner #cwpa-sub{text-wrap:balance}
+#cwpa-banner .cwpa-listen{text-shadow:0 1px 5px #000b}
+@media(max-width:960px) and (orientation:portrait){
+#cwpa-banner{min-height:0;height:clamp(123vw,calc(100svh - var(--bar)),198vw)}
+#cwpa-banner:before{background:linear-gradient(to bottom,transparent 34%,#0606091c 42%,#060609ab 56%,transparent 84%)}
+#cwpa-banner #cwpa-sub{text-wrap:pretty}
+}
+@media(max-width:960px) and (orientation:portrait) and (min-aspect-ratio: 11/20){
+#cwpa-banner h1{font-size:9.55vw}
+#cwpa-banner #cwpa-heroCopy{bottom:calc(4.5% + 45px)}
+#cwpa-banner #cwpa-sub{margin-top:2.5vw;font-size:clamp(12.5px,3.47vw,20px)}
+#cwpa-banner .cwpa-action{margin-top:3.75vw}
+#cwpa-banner #cwpa-film{object-position:center 27%}
+}
+@media(max-width:960px) and (orientation:portrait) and (min-aspect-ratio: 5/8){
+#cwpa-banner #cwpa-film{object-position:center 17%}
+#cwpa-banner #cwpa-heroCopy{bottom:calc(3.35% + 49px)}
+#cwpa-banner h1{font-size:8.1vw;margin-top:1.75vw}
+#cwpa-banner .cwpa-action{margin-top:2.25vw;font-size:clamp(13px,2.38vw,19px)}
+#cwpa-banner .cwpa-primary{height:clamp(43px,7vw,65px);padding:0 3vw;gap:2vw}
+#cwpa-banner #cwpa-sub{margin-top:1.75vw;font-size:clamp(13px,2.45vw,22px)}
+#cwpa-banner .cwpa-eyebrow{font-size:clamp(10px,1.74vw,16px)}
+#cwpa-banner:before{background:linear-gradient(to bottom,transparent 38%,#06060998 58%,#070709dc 73%,transparent 92%)}
+}
+@media(max-height:610px) and (orientation:portrait){
+#cwpa-banner #cwpa-sub{display:none}
+#cwpa-banner #cwpa-heroCopy{bottom:65px}
+#cwpa-banner h1{font-size:9.85vw}
+#cwpa-banner .cwpa-primary{height:40px}
+}
+@media(min-width:761px) and (max-height:540px) and (orientation:landscape){
+#cwpa-banner{--bar:52px}
+#cwpa-banner{min-height:305px;height:clamp(39.2vw,calc(100svh - var(--bar)),56vw)}
+#cwpa-banner h1{font-size:5.15vw;margin-top:1.16vw}
+#cwpa-banner #cwpa-sub{font-size:13px;width:42vw;margin-top:1.06vw}
+#cwpa-banner .cwpa-eyebrow{font-size:9px}
+#cwpa-banner .cwpa-action{margin-top:13px;font-size:12px}
+#cwpa-banner .cwpa-primary{height:38px}
+#cwpa-banner .cwpa-controls{bottom:6px}
+#cwpa-banner .cwpa-tools{gap:9px}
+#cwpa-banner .cwpa-listen span{display:none}
+#cwpa-banner .cwpa-playCtrl{height:35px}
+#cwpa-banner #cwpa-heroCopy{top:45.8%}
+}
+@media(max-width:760px) and (orientation:landscape) and (max-height:420px){
+#cwpa-banner{min-height:265px;height:clamp(39vw,calc(100svh - var(--bar)),58vw)}
+#cwpa-banner #cwpa-heroCopy{top:45%}
+#cwpa-banner h1{font-size:5.19vw}
+#cwpa-banner #cwpa-sub{font-size:11px;width:42vw;margin-top:1.2vw}
+#cwpa-banner .cwpa-controls{bottom:1px}
+}
+@media(prefers-reduced-motion:reduce){
+#cwpa-banner *{animation:none!important;transition:none!important}
+}
+/* Default desktop navigation clearance for cwpackingbox.com. */
+#cwpa-banner {
+  display:block; box-sizing:border-box; width:100%; max-width:none; margin:0;
+  padding:0; border:0; text-align:left; font:500 16px/1.5 CWPAManrope,Arial,sans-serif;
+  text-transform:none; letter-spacing:normal; background-color:#0a0a0f;
+  background-image:url("./desktop.jpg"); background-size:cover; background-position:77% 50%;
+  --bar:var(--cwpa-header-height,72px);
+}
+#cwpa-banner h1, #cwpa-banner h1 span { color:inherit; text-transform:none; text-align:left; padding:0; }
+#cwpa-banner h1 i { text-transform:none; }
+#cwpa-banner p { text-align:left; max-width:none; }
+#cwpa-banner button {min-width:0; margin:0; box-shadow:none; line-height:inherit; text-transform:none;}
+#cwpa-banner a {text-transform:none; box-shadow:none;}
+#cwpa-banner:not(.cwpa-ready) .cwpa-controls, #cwpa-banner:not(.cwpa-ready) #cwpa-film {visibility:hidden;}
+@media (max-width:960px) and (orientation:portrait){
+ #cwpa-banner{--bar:var(--cwpa-header-height,65px);background-image:url("./phone.jpg");background-position:50% 36%}
+}
+@media(min-width:961px){
+ body.source-home #cwpa-banner .cwpa-controls{right:max(var(--margin),195px)}
+}
+@media(max-width:960px) and (orientation:landscape){
+ body.source-home #cwpa-banner .cwpa-controls{right:max(var(--margin),110px)}
+}
+
+#home-banner-paris, #home-banner-paris a, #home-banner-paris picture, #home-banner-paris img {display:block;width:100%;height:auto;margin:0;padding:0}
+.source-home #main-content {padding-top:72px}
+@media(max-width:768px){.source-home #main-content {padding-top:65px}}
+@media(max-width:440px){
+ #cwpa-banner .cwpa-action{gap:4vw}
+ #cwpa-banner .cwpa-primary{padding:0 3vw;gap:2vw}
+}
+@media(max-width:360px){#cwpa-banner .cwpa-secondary svg{display:none}}
+@media(min-width:600px) and (max-width:960px) and (orientation:portrait){
+ #cwpa-banner{height:calc(100svh - 72px)}
+}
+@media(min-width:600px) and (max-width:768px) and (orientation:portrait){
+ #cwpa-banner{height:calc(100svh - 65px)}
+}
+.cw-stage {position:relative;isolation:isolate}
+#home-banner-paris[hidden]{display:none}
+#cwpa-banner[inert]{display:none}
