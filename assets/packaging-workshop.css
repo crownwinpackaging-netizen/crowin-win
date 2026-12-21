@@ -1,0 +1,25 @@
+#main-content .cw-lab{box-sizing:border-box;max-width:100%;margin:36px auto;padding:clamp(16px,3vw,32px);border:1px solid #d5ccba;border-top:4px solid #bd9441;border-radius:12px;background:#faf7f1;color:#192b35;scroll-margin-top:96px;font-size:16px;line-height:1.55;text-align:left;overflow-wrap:anywhere;letter-spacing:normal}
+#main-content .cw-lab *{box-sizing:border-box}
+#main-content .cw-lab .lab-sign{font:700 11px/1.5 Arial,sans-serif;letter-spacing:.13em;color:#735316;text-transform:uppercase}
+#main-content .cw-lab h2{color:#152938;font-size:clamp(22px,2.1vw,30px);line-height:1.21;letter-spacing:-.02em;margin:9px 0 15px;text-transform:none}
+#main-content .cw-lab p,#main-content .cw-lab strong{color:#263d49;font-size:16px;line-height:1.6;margin:8px 0 14px}
+#main-content .cw-lab a{color:#07574f;text-decoration:underline;text-underline-offset:3px}
+#main-content .cw-lab .lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:15px 0}
+#main-content .cw-lab fieldset{margin:0;min-width:0;border:1px solid #cec7b9;background:white;border-radius:9px;padding:8px 16px 16px}
+#main-content .cw-lab legend{color:#173e3b;font-size:16px;font-weight:700;padding:0 6px}
+#main-content .cw-lab label{display:block;color:#28404a;font-weight:600;line-height:1.4;margin:10px 0;font-size:14px;letter-spacing:0;text-transform:none}
+#main-content .cw-lab :is(input,textarea,select){display:block;font:400 16px/1.4 Arial,sans-serif;color:#142737;background:#fff;margin-top:5px;width:100%;min-width:0;border:1px solid #938e82;border-radius:6px;min-height:44px;padding:9px;resize:vertical}
+#main-content .cw-lab :is(button,input,textarea,select):focus-visible{outline:3px solid #ad7308;outline-offset:2px}
+#main-content .cw-lab button{background:#12493f;color:white;font:600 15px/1.35 Arial,sans-serif;min-height:44px;padding:11px 16px;border:1px solid #12493f;border-radius:6px;cursor:pointer}
+#main-content .cw-lab .lab-reset{background:transparent;color:#12493f}
+#main-content .cw-lab .lab-result{padding:16px;margin:16px 0;background:#e1eee8;color:#123b33;border-radius:7px;white-space:pre-line;font-size:16px;line-height:1.65;font-variant-numeric:tabular-nums}
+#main-content .cw-lab .lab-note{font-size:14px;color:#42505b;margin:16px 0 0}
+#main-content .cw-jump a{color:#f0d286;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+#main-content .cw-lab [hidden]{display:none}
+@media(max-width:620px){#main-content .cw-lab .lab-grid{grid-template-columns:1fr;gap:12px}#main-content .cw-lab fieldset{padding:6px 12px 10px}#main-content .cw-lab .lab-note{padding-right:26px}}
+#main-content .cw-lab input:invalid{border:2px solid #a13224}
+@media(max-width:700px){
+  #main-content .cw-lab .lab-controls{padding-right:30px}
+  #main-content .cw-lab .lab-controls :is(input,textarea,select){scroll-margin-block:110px 180px}
+  #main-content .cw-lab .lab-controls button{max-width:100%;overflow-wrap:normal}
+}
