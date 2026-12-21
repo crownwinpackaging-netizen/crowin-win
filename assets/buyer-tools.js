@@ -13,6 +13,27 @@
     const unit = box.querySelector('#cw-unit');
     const kind = box.querySelector('#cw-kind');
     const style = bag ? 'bag-fit' : 'size-check';
+    if (bag && unit) {
+      let previous = Number(unit.value);
+      const measurements = new WeakMap();
+      function convertFields() {
+        const scale = Number(unit.value);
+        if (scale === previous) return;
+        fields.forEach(field => {
+          if (Number.isFinite(field.valueAsNumber)) {
+            const last = measurements.get(field);
+            const mm = last && last.display === field.value ? last.mm : field.valueAsNumber * previous;
+            field.value = Number((mm / scale).toFixed(6));
+            measurements.set(field, { mm, display: field.value });
+          }
+          field.placeholder = round(Number(field.dataset.mmPlaceholder) / scale);
+        });
+        previous = scale;
+      }
+      fields.forEach(field => { field.dataset.mmPlaceholder = field.placeholder; });
+      unit.addEventListener('input', convertFields);
+      unit.addEventListener('change', convertFields);
+    }
     let dimensions = '';
     function calculate() {
       dimensions = '';
@@ -27,12 +48,13 @@
         return;
       }
       if (bag) {
+        const suffix = unit && unit.value === '25.4' ? ' in' : ' mm';
         const d = values.slice(3).map((v, i) => round(v - values[i]));
         const names = ['width', 'depth', 'height'];
-        const issues = d.flatMap((v,i) => v < 0 ? [names[i] + ' is ' + Math.abs(v) + ' mm short'] : v === 0 ? ['no spare ' + names[i]] : []);
+        const issues = d.flatMap((v,i) => v < 0 ? [names[i] + ' is ' + Math.abs(v) + suffix + ' short'] : v === 0 ? ['no spare ' + names[i]] : []);
         answer.textContent = issues.length ? 'Check the bag size in this orientation. ' + issues.join(' · ') + '.' :
-          'With the box centred, you have ' + round(d[0]/2) + ' mm on each side, ' + round(d[1]/2) + ' mm at the front and back, and ' + d[2] + ' mm above the box.';
-        dimensions = 'Packed box (W × D × H) ' + join(values.slice(0,3)) + ' mm. Bag space under review (W × D × H) ' + join(values.slice(3)) + ' mm.';
+          'With the box centred, you have ' + round(d[0]/2) + suffix + ' on each side, ' + round(d[1]/2) + suffix + ' at the front and back, and ' + d[2] + suffix + ' above the box.';
+        dimensions = 'Packed box (W × D × H) ' + join(values.slice(0,3)) + suffix + '. Bag space under review (W × D × H) ' + join(values.slice(3)) + suffix + '.';
       } else {
         const mm = values.map(v => v * Number(unit.value));
         const display = scale => join(mm.map(v => v/scale < 0.0005 ? '<0.001' : round(v/scale)));
