@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Rigid drawer box | Slide and fit study</title>
+<style>
+*{box-sizing:border-box}body{background:#121c1b;color:#faf8ed;font:15px/1.45 system-ui;max-width:980px;margin:auto;padding:16px}header{margin-bottom:20px}a{color:#efc575}h1{font:32px Georgia}canvas{width:100%;height:clamp(245px,44vw,435px);display:block;touch-action:none;cursor:grab}main{background:radial-gradient(#fffaf0,#c7c7bc);border-radius:14px;position:relative;overflow:hidden}#scale{position:absolute;inset:0;pointer-events:none}div,label{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 0}button{border:1px solid #71807a;border-radius:20px;background:#1f3130;color:white;padding:9px 13px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#e8c879;color:#142922}input{flex:1;accent-color:#e8c879}p{color:#d0ded6;margin:8px 0}small{color:#c3d4ca}img{width:100%}body.embedded header{display:none}@media(max-width:500px){body{font-size:13px;padding:10px}button{padding:9px 10px}div{gap:5px}}
+</style>
+<body><header><a href="blog-rigid-drawer-box-slide-fit.html#model">← Back to the guide</a><h1>How a rigid drawer box slides</h1></header>
+<main><canvas id="box" tabindex="0" aria-label="Rotate the mint drawer box with arrow keys or by dragging"></canvas><canvas id="scale" aria-hidden="true"></canvas></main>
+<p>Drag to rotate · Arrow keys to turn · Measurements are illustrative.</p>
+<div id="views"><button>Assembled</button><button>Exploded</button><button>Side</button><button>Reset</button></div>
+<label>Drawer travel<input type="range" value="55" aria-label="Drawer travel"></label>
+<div id="fit"><button>Too tight</button><button>Running fit</button><button>Too loose</button></div>
+<div id="handle"><button>Ribbon pull</button><button>Thumb notch</button></div>
+<div id="dims"><button>Sleeve width</button><button>Tray width</button><button>Side gap</button><button>Height</button></div>
+<p id="status" aria-live="polite"></p>
+<small>Concept only. The notch is an alternative. Travel and gaps illustrate fit, not measured friction or production limits.</small>
+<script>if(self!==top)document.body.className='embedded'</script>
+<script src="assets/gift-box-clearance/three.min.js"></script><script src="assets/drawer-slide/structure.js"></script><script>if(self!==top)new ResizeObserver(()=>parent.postMessage({modelHeight:document.body.offsetHeight},'*')).observe(document.body)</script></body></html>
